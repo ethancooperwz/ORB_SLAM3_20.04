@@ -1,5 +1,6 @@
 # ORB-SLAM3
 
+#该工程是在原版ORB_SLAM3基础上进行版本兼容性调试，基于Ubuntu20.04进行调试。该工程仅供学习使用，如有侵权联系删除(This project is for learning use only. If there is any infringement, please contact and delete it.)。Secondary developer: [Ethan Cooper]
 ### V1.0, December 22th, 2021
 **Authors:** Carlos Campos, Richard Elvira, Juan J. Gómez Rodríguez, [José M. M. Montiel](http://webdiis.unizar.es/~josemari/), [Juan D. Tardos](http://webdiis.unizar.es/~jdtardos/).
 

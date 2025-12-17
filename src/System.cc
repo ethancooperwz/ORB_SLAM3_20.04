@@ -631,6 +631,10 @@ void System::SaveKeyFrameTrajectoryTUM(const string &filename)
     cout << endl << "Saving keyframe trajectory to " << filename << " ..." << endl;
 
     vector<KeyFrame*> vpKFs = mpAtlas->GetAllKeyFrames();
+    if(vpKFs.empty()){
+        cout << "No keyframes to save!" << endl;
+        return;
+    }
     sort(vpKFs.begin(),vpKFs.end(),KeyFrame::lId);
 
     // Transform all keyframes so that the first keyframe is at the origin.
@@ -642,21 +646,27 @@ void System::SaveKeyFrameTrajectoryTUM(const string &filename)
     for(size_t i=0; i<vpKFs.size(); i++)
     {
         KeyFrame* pKF = vpKFs[i];
-
        // pKF->SetPose(pKF->GetPose()*Two);
-
+       // 检查指针是否为空
+       if(!pKF)
+         continue;
+       // 检查关键帧是否已经被标记为bad
         if(pKF->isBad())
             continue;
-
-        Sophus::SE3f Twc = pKF->GetPoseInverse();
-        Eigen::Quaternionf q = Twc.unit_quaternion();
-        Eigen::Vector3f t = Twc.translation();
-        f << setprecision(6) << pKF->mTimeStamp << setprecision(7) << " " << t(0) << " " << t(1) << " " << t(2)
-          << " " << q.x() << " " << q.y() << " " << q.z() << " " << q.w() << endl;
-
+       // 增加异常捕获或额外位姿检查
+       try {
+         Sophus::SE3f Twc = pKF->GetPoseInverse();
+         Eigen::Quaternionf q = Twc.unit_quaternion();
+         Eigen::Vector3f t = Twc.translation();
+         f << setprecision(6) << pKF->mTimeStamp << setprecision(7) << " " << t(0) << " " << t(1) << " " << t(2)
+           << " " << q.x() << " " << q.y() << " " << q.z() << " " << q.w() << endl;
+       }catch(...){
+          continue;
+       }
     }
 
     f.close();
+    cout << "Trajectory saved!" << endl;
 }
 
 void System::SaveTrajectoryEuRoC(const string &filename)

@@ -30,9 +30,9 @@ endif()
 
 LIST(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake_modules)
 
-find_package(OpenCV 4.4)
+find_package(OpenCV 4.2)
    if(NOT OpenCV_FOUND)
-      message(FATAL_ERROR "OpenCV > 4.4 not found.")
+      message(FATAL_ERROR "OpenCV > 4.2 not found.")
    endif()
 
 MESSAGE("OPENCV VERSION:")
@@ -205,6 +205,10 @@ add_executable(mono_tum_vi
         Examples/Monocular/mono_tum_vi.cc)
 target_link_libraries(mono_tum_vi ${PROJECT_NAME})
 
+add_executable(mono_finn
+        Examples/Monocular/mono_finn.cc)
+target_link_libraries(mono_finn ${PROJECT_NAME})
+
 if(realsense2_FOUND)
     add_executable(mono_realsense_t265
             Examples/Monocular/mono_realsense_t265.cc)
@@ -336,6 +340,7 @@ target_link_libraries(mono_euroc_old ${PROJECT_NAME})
 add_executable(mono_tum_vi_old
         Examples_old/Monocular/mono_tum_vi.cc)
 target_link_libraries(mono_tum_vi_old ${PROJECT_NAME})
+
 
 if(realsense2_FOUND)
     add_executable(mono_realsense_t265_old
